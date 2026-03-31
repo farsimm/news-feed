@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>العربية - آخر الأخبار</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0f14;
+    --surface: #161922;
+    --border: rgba(255,255,255,0.08);
+    --accent: #e8b86d;
+    --accent2: #7eb8f7;
+    --text: #f0f2f7;
+    --muted: #8892a4;
+    --danger: #f07070;
+    --radius: 14px;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Tajawal', sans-serif;
+    min-height: 100vh;
+  }
+
+  header {
+    padding: 1.75rem 1.25rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #111420 0%, var(--bg) 100%);
+  }
+
+  .logo {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .logo span { color: var(--accent); }
+
+  .tagline {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .topic-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 13px;
+    padding: 6px 14px;
+    transition: all 0.15s;
+  }
+
+  .topic-btn:hover, .topic-btn.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(232,184,109,0.08);
+  }
+
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    min-height: 24px;
+    padding: 1rem 1.25rem 0;
+  }
+
+  .spinner {
+    width: 14px; height: 14px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .cards {
+    padding: 1rem 1.25rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    animation: fadeUp 0.3s ease both;
+  }
+
+  .card:nth-child(1) { animation-delay: 0.04s; }
+  .card:nth-child(2) { animation-delay: 0.08s; }
+  .card:nth-child(3) { animation-delay: 0.12s; }
+  .card:nth-child(4) { animation-delay: 0.16s; }
+  .card:nth-child(5) { animation-delay: 0.20s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-date {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+
+  .card-link {
+    font-size: 12px;
+    color: var(--accent2);
+    text-decoration: none;
+  }
+
+  .empty {
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    padding: 3rem 1rem;
+    line-height: 1.8;
+  }
+
+  .error-msg { color: var(--danger); font-size: 13px; }
+
+  /* API key row */
+  .key-row {
+    display: flex;
+    gap: 8px;
+    padding: 0.75rem 1.25rem 0;
+  }
+
+  .key-row input {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 13px;
+    padding: 8px 12px;
+    outline: none;
+    direction: ltr;
+  }
+
+  .key-row input:focus { border-color: var(--accent); }
+
+  .key-row button {
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    color: #111;
+    cursor: pointer;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 14px;
+  }
+
+  .key-note {
+    font-size: 11px;
+    color: var(--muted);
+    padding: 0.5rem 1.25rem 0;
+    opacity: 0.6;
+  }
+
+  hr.div { border: none; border-top: 1px solid var(--border); margin: 0.75rem 0 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">موجز<span>.</span></div>
+  <div class="tagline">أخبار العربية مباشرةً — ملخصات بالذكاء الاصطناعي</div>
+  <div class="topics" id="topics">
+    <button class="topic-btn" onclick="load('أبرز الأخبار')">أبرز الأخبار</button>
+    <button class="topic-btn" onclick="load('السعودية')">السعودية</button>
+    <button class="topic-btn" onclick="load('حرب إيران')">حرب إيران</button>
+    <button class="topic-btn" onclick="load('الخليج')">الخليج</button>
+    <button class="topic-btn" onclick="load('النفط والطاقة')">النفط والطاقة</button>
+    <button class="topic-btn" onclick="load('الاقتصاد')">الاقتصاد</button>
+    <button class="topic-btn" onclick="load('رؤية 2030')">رؤية 2030</button>
+    <button class="topic-btn" onclick="load('أرامكو')">أرامكو</button>
+    <button class="topic-btn" onclick="load('السوق المالية')">السوق المالية</button>
+    <button class="topic-btn" onclick="load('ينبع')">ينبع</button>
+  </div>
+</header>
+
+<p class="key-note">مفتاح Anthropic API (اختياري — لتفعيل الملخصات)</p>
+<div class="key-row">
+  <input type="password" id="apikey" placeholder="sk-ant-..." />
+  <button onclick="saveKey()">حفظ</button>
+</div>
+<hr class="div" />
+
+<div class="status" id="status"></div>
+<div class="cards" id="cards">
+  <div class="empty">اختر موضوعاً من الأعلى لعرض آخر الأخبار من قناة العربية</div>
+</div>
+
+<script>
+  const FEED_URL = 'https://www.alarabiya.net/rss/ar';
+  const PROXY    = url => `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(url)}&count=20`;
+  const PROXIES  = [
+    url => `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(url)}&count=20`,
+    url => `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`,
+  ];
+
+  let apiKey = localStorage.getItem('nf_key') || '';
+  if (apiKey) document.getElementById('apikey').value = apiKey;
+
+  function saveKey() {
+    apiKey = document.getElementById('apikey').value.trim();
+    localStorage.setItem('nf_key', apiKey);
+    setStatus('تم حفظ المفتاح ✓', false);
+    setTimeout(() => setStatus('', false), 2000);
+  }
+
+  function setStatus(msg, spin = true) {
+    document.getElementById('status').innerHTML = spin && msg
+      ? `<div class="spinner"></div>${msg}`
+      : msg;
+  }
+
+  function setActive(topic) {
+    document.querySelectorAll('.topic-btn').forEach(b => {
+      b.classList.toggle('active', b.textContent.trim() === topic);
+    });
+  }
+
+  async function fetchFeed() {
+    // Try rss2json first
+    try {
+      const res = await fetch(PROXIES[0](FEED_URL));
+      const data = await res.json();
+      if (data.status === 'ok' && data.items && data.items.length > 0) return data.items;
+    } catch(e) {}
+
+    // Fallback: allorigins → parse XML manually
+    try {
+      const res = await fetch(PROXIES[1](FEED_URL));
+      const data = await res.json();
+      const xml = new DOMParser().parseFromString(data.contents, 'text/xml');
+      const items = [...xml.querySelectorAll('item')].map(el => ({
+        title: el.querySelector('title')?.textContent || '',
+        description: el.querySelector('description')?.textContent || '',
+        link: el.querySelector('link')?.textContent || '',
+        pubDate: el.querySelector('pubDate')?.textContent || ''
+      }));
+      if (items.length > 0) return items;
+    } catch(e) {}
+
+    throw new Error('تعذّر جلب الأخبار. تحقق من اتصال الإنترنت وأعد المحاولة.');
+  }
+
+  async function load(topic) {
+    setActive(topic);
+    document.getElementById('cards').innerHTML = '';
+    setStatus('جارٍ جلب الأخبار من العربية...');
+
+    try {
+      const items = await fetchFeed();
+
+      // Filter by topic (skip filter for "أبرز الأخبار")
+      let filtered = items;
+      if (topic !== 'أبرز الأخبار') {
+        const kw = topic.toLowerCase();
+        filtered = items.filter(i =>
+          (i.title + ' ' + (i.description||'')).toLowerCase().includes(kw)
+        );
+        if (filtered.length === 0) filtered = items.slice(0, 5); // fallback: top 5
+      } else {
+        filtered = items.slice(0, 8);
+      }
+
+      const articles = filtered.slice(0, 8).map(i => ({
+        title: i.title || '',
+        date: i.pubDate ? new Date(i.pubDate).toLocaleDateString('ar-SA', {day:'numeric', month:'long', year:'numeric'}) : '',
+        desc: (i.description || '').replace(/<[^>]*>/g, '').slice(0, 300),
+        url: i.link || i.url || ''
+      }));
+
+      if (apiKey) {
+        setStatus('جارٍ إعداد الملخصات...');
+        await summarize(topic, articles);
+      } else {
+        setStatus(`<strong>${articles.length}</strong> نتيجة — ${topic}`, false);
+        render(articles);
+      }
+
+    } catch(err) {
+      setStatus('', false);
+      document.getElementById('cards').innerHTML = `<div class="empty error-msg">${err.message}</div>`;
+    }
+  }
+
+  async function summarize(topic, articles) {
+    const prompt = `أنت محرر أخباري. لديك المقالات التالية من قناة العربية حول موضوع "${topic}".
+لكل مقال، اكتب ملخصاً من جملتين بأسلوبك الخاص — لا تنسخ النص الأصلي.
+أعد JSON فقط بدون أي نص إضافي، مصفوفة من الكائنات: { "title", "date", "summary", "url" }
+
+المقالات:
+${articles.map((a,i) => `[${i+1}] العنوان: ${a.title} | التاريخ: ${a.date} | مقتطف: ${a.desc} | الرابط: ${a.url}`).join('\n')}`;
+
+    try {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': apiKey,
+          'anthropic-version': '2023-06-01',
+          'anthropic-dangerous-direct-browser-access': 'true'
+        },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1500,
+          messages: [{ role: 'user', content: prompt }]
+        })
+      });
+
+      const data = await res.json();
+      if (data.error) throw new Error(data.error.message);
+      let json = data.content.find(b => b.type === 'text').text.replace(/```json|```/g,'').trim();
+      const s = json.indexOf('['), e = json.lastIndexOf(']');
+      if (s !== -1) json = json.slice(s, e+1);
+      const items = JSON.parse(json);
+      setStatus(`<strong>${items.length}</strong> نتيجة — ${topic} &nbsp;<span style="color:var(--accent);font-size:11px;">ملخص AI</span>`, false);
+      render(items.map(i => ({...i, desc: i.summary})));
+    } catch(err) {
+      setStatus(`<span style="color:var(--danger);font-size:12px;">فشل الملخص — عرض النص الأصلي</span>`, false);
+      render(articles);
+    }
+  }
+
+  function render(items) {
+    if (!items.length) {
+      document.getElementById('cards').innerHTML = '<div class="empty">لا توجد نتائج لهذا الموضوع حالياً.</div>';
+      return;
+    }
+    document.getElementById('cards').innerHTML = items.map(a => `
+      <div class="card">
+        <div class="card-date">${esc(a.date || '')}</div>
+        <div class="card-title">${esc(a.title)}</div>
+        <div class="card-desc">${esc(a.desc || a.summary || '')}</div>
+        ${a.url ? `<a class="card-link" href="${esc(a.url)}" target="_blank">اقرأ المزيد ←</a>` : ''}
+      </div>
+    `).join('');
+  }
+
+  function esc(s) {
+    return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+</script>
+</body>
+</html>
